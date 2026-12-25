@@ -4,6 +4,16 @@ Turn a syllabus into a daily study plan. Follow **253 AI & ML topics across 14 s
 
 Learnpath runs in your browser using plain HTML, CSS and JavaScript. No account, package installation, API key or database is required.
 
+## Dashboard preview
+
+![Learnpath dashboard with the Python roadmap, overall progress, daily goal and focus timer](docs/dashboard.png)
+
+## How a study session works
+
+![Animated workflow: launch Learnpath, choose a topic, practice, save notes, mark complete and review activity](docs/workflow.gif)
+
+## App walkthrough
+
 ![Learnpath walkthrough: open the dashboard, practice a topic, save a note, mark it complete and review weekly activity](docs/walkthrough.gif)
 
 ## Run locally
