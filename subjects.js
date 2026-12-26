@@ -4,8 +4,18 @@ let total=0,completed=0
 let opts=all.map((x,i)=>{
 let n=x.units.reduce((a,u)=>a+u.parts.length,0),c=Object.keys(x.progress.done).length
 total+=n;completed+=c
+if(tab===0)return `<button class="subject-tile" aria-pressed="${active===i+1}" title="${esc(x.name)}" onclick="if(active!==${i+1})switchCourse(${i+1})">
+  <span class="tile-name">${icon(c===n?'Revision':'book',17)}<strong>${esc(x.name)}</strong></span>
+  <span class="tile-stats"><span>${c}/${n} topics</span><b>${pct(c,n)}</b></span>
+  ${bar(c,n)}
+</button>`
 return `<option value="${i+1}" ${active===i+1?'selected':''}>${esc(x.name)} · ${pct(c,n)}</option>`
 }).join('')
+if(tab===0)return `<section class="subject-shelf" aria-label="My subjects">
+  <div class="flex courses"><h2>My subjects</h2><button class="primary add" onclick="newCourse()">＋ Add subject</button><button onclick="removeSubject()">Remove subject</button>
+  ${all.length>1?`<small>All subjects · <b>${completed}/${total} topics · ${pct(completed,total)}</b></small>`:''}</div>
+  <div class="subject-grid">${opts}</div>
+</section>`
 return `<div class="flex courses"><select aria-label="Switch subject" onchange="switchCourse(+this.value)">${opts}</select><button class="primary add" onclick="newCourse()">＋ Add subject</button><button onclick="removeSubject()">Remove subject</button>${all.length>1?`<small>All subjects &nbsp; <b>${completed}/${total} topics · ${pct(completed,total)}</b></small>`:''}</div>`
 }
 function removeSubject(){
