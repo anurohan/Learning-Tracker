@@ -6,7 +6,23 @@ let n=x.units.reduce((a,u)=>a+u.parts.length,0),c=Object.keys(x.progress.done).l
 total+=n;completed+=c
 return `<option value="${i+1}" ${active===i+1?'selected':''}>${esc(x.name)} · ${pct(c,n)}</option>`
 }).join('')
-return `<div class="flex courses"><select aria-label="Switch subject" onchange="switchCourse(+this.value)">${opts}</select><button class="primary add" onclick="newCourse()">＋ Add subject</button>${all.length>1?`<small>All subjects &nbsp; <b>${completed}/${total} topics · ${pct(completed,total)}</b></small>`:''}</div>`
+return `<div class="flex courses"><select aria-label="Switch subject" onchange="switchCourse(+this.value)">${opts}</select><button class="primary add" onclick="newCourse()">＋ Add subject</button><button onclick="removeSubject()">Remove subject</button>${all.length>1?`<small>All subjects &nbsp; <b>${completed}/${total} topics · ${pct(completed,total)}</b></small>`:''}</div>`
+}
+function removeSubject(){
+  if(!confirm('Remove "'+course+'"? This permanently deletes its syllabus, progress, notes and focus history.'))return
+  const previous=core
+  const subjects=core.subjects.filter((_,i)=>i!==active-1)
+  core={...core,subjects,current:Math.min(active,subjects.length)}
+  if(!save()){
+    core=previous
+    return
+  }
+  if(!subjects.length){
+    location.reload()
+    return
+  }
+  switchCourse(core.current)
+  toast('Subject removed')
 }
 function switchCourse(k){selectCourse(k);save();resetTimer();opened=new Set([Math.max(0,(topics[ids.find(i=>!done(i))]?.[0]||1)-1)]);go(0)}
 function practice(p){
