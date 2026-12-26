@@ -1,6 +1,6 @@
 ﻿# Learnpath · Learning Tracker
 
-Turn a syllabus into a daily study plan. Follow **253 AI & ML topics across 14 stages**, from Python notebooks to generative AI and deployment, or build a roadmap for your own course.
+Enter a student name and choose **Add Subject** to plan any course. The same name opens the same local profile without a password.
 
 Learnpath runs in your browser using plain HTML, CSS and JavaScript. No account, package installation, API key or database is required.
 
@@ -45,7 +45,7 @@ Visit [127.0.0.1:8000](http://127.0.0.1:8000/) and press **Ctrl+C** in the termi
 
 ## Your first study session
 
-1. On **Dashboard**, choose **Start first topic**. The first Python task asks you to run `print(2 + 3)` in a notebook. Do the exercise in your own notebook; Learnpath tracks the work rather than executing code.
+1. Add a subject as described below, then choose **Start first topic**.
 2. Write the result under **My notes**. Notes save as you type. Choose **Save for revision** to bookmark the topic independently of its completion status.
 3. Select **Mark complete**. The dashboard updates your daily goal, stage progress and overall percentage. **Continue topic** opens the first unfinished step.
 4. Open **Roadmap** to browse stages. Press **/** to search titles and practice tasks, then filter by stage or status. Uncheck a completed step to make it pending again.
@@ -56,7 +56,7 @@ Visit [127.0.0.1:8000](http://127.0.0.1:8000/) and press **Ctrl+C** in the termi
 
 Open **Settings** to change the daily target (default: 3 topics) and session length (default: 25 minutes). Start the timer from Dashboard or Activity. Pause and resume as needed, or reset to discard the countdown. Only finished sessions add focus minutes. Keep the tab open; reloading resets a running timer.
 
-### Track another subject
+### Add a subject
 
 Choose **Add subject**, enter a name such as *Mathematics*, and paste a syllabus:
 
@@ -72,7 +72,7 @@ The built-in parser uses headings and separators, not an external AI service. Us
 Study data lives in browser local storage, not in this repository. It does not automatically sync across devices. Clearing browser data can erase your progress.
 
 - **Save:** Under **Settings → Export backup**, download the JSON file and keep it somewhere private.
-- **Move:** Open Learnpath in the destination browser, choose **Settings → Restore backup**, select the JSON file and confirm.
+- **Move:** Open Learnpath in the destination browser, enter your name and choose **Profile → Restore backup**, select the JSON file and confirm.
 - **Restore replaces existing study data** rather than merging it. Export the destination's current data first.
 
 ## How the code fits together
@@ -80,11 +80,11 @@ Study data lives in browser local storage, not in this repository. It does not a
 | File | Responsibility |
 | --- | --- |
 | [start.bat](start.bat) | Opens the HTML entry point relative to the launcher's folder. |
-| [index.html](index.html) | Provides the navigation, content area and dialog; loads data, subject helpers and application logic in order. |
-| [data.js](data.js) | Defines the AI & ML stages, topic titles, practice prompts and source labels. |
+| [index.html](index.html) | Provides the navigation, content area and dialog; loads subject helpers and application logic in order. |
+| [welcome.css](welcome.css) | Styles login and onboarding. |
 | [subjects.js](subjects.js) | Parses syllabi, builds editable previews, creates subjects and handles backup imports. |
 | [app.js](app.js) | Selects the active course, renders views, saves changes and calculates goals, streaks and timer activity. |
 | [style.css](style.css) | Controls responsive layouts and component styling. |
 | [ridge.svg](ridge.svg) | Provides the dashboard illustration. |
 
-Topic progress is keyed by position. Reordering existing topics can associate saved notes and completions with different steps. Back up before editing the roadmap. To personalize a fork, edit the profile in [index.html](index.html) and the dashboard greeting in [app.js](app.js).
+Topic progress is keyed by position. Reordering existing topics can associate saved notes and completions with different steps. Back up before editing the roadmap.

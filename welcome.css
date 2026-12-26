@@ -1,0 +1,49 @@
+body:not(.studying) :is(aside,main),.studying #welcome,.login #first,.first #login,header .avatar{display:none}
+#welcome{
+  min-height:100svh;display:grid;place-items:center;padding:4vw;
+  background:radial-gradient(ellipse at top right,#fff3d7,transparent 60%),linear-gradient(130deg,#c3eae3,#f4faf8);
+}
+.panel{
+  width:min(100%,1000px);display:grid;grid-template-columns:1fr 1fr;
+  background:white;border:8px solid white;border-radius:32px;overflow:hidden;
+  box-shadow:0 32px 85px #164f4624;animation:arrive .65s ease-out;
+}
+.landscape{position:relative;isolation:isolate;overflow:hidden;min-height:555px;border-radius:24px;padding:40px;background:linear-gradient(#bde8e3,#fff4cc)}
+.landscape .brand{display:flex;padding:0}
+.motto{font: bold clamp(40px,5vw,66px)/1 Georgia;letter-spacing:-.05em;color:#123e3b;margin-top:60px}
+.motto em{color:#087966}
+.landscape img{position:absolute;bottom:0;right:0;width:106%;z-index:-1;transform-origin:bottom right;animation:zoom 2s ease-out}
+.sun{position:absolute;right:16%;bottom:30%;width:76px;aspect-ratio:1;background:#ffcf77;border-radius:50%;box-shadow:0 0 0 14px #ffdf883d,0 0 0 32px #fff5bf55;z-index:-2;animation:rise 5s ease-in-out infinite alternate}
+.entry{display:grid;align-items:center;padding:clamp(22px,5vw,68px);min-width:0}
+.entry h1{font-size:clamp(34px,4vw,46px);letter-spacing:-.045em;line-height:1.1;margin:20px 0 12px}
+.entry p{margin:0 0 32px;color:#536864}
+.entry label{font-size:14px;font-weight:600}
+#student{width:100%;padding:15px;margin:8px 0 16px;border:1px solid #bfd5d1;border-radius:12px;font-size:16px;font-weight:400}
+#student:focus{outline:3px solid #def5ed;border-color:var(--green)}
+.entry .primary{width:100%;font-size:16px;min-height:54px;border-radius:13px;box-shadow:0 8px 18px #08796624}
+.entry small{display:block;margin-top:24px;line-height:1.55}
+.entry span{font-size:21px;transition:transform .25s}
+.entry button:hover span{transform:translateX(5px)}
+#first .flex{justify-content:space-between;color:var(--green)}
+.avatar{flex:none}
+bdi{overflow-wrap:anywhere}
+footer span{text-align:left;min-width:0}
+button{transition:transform .2s,background .2s,box-shadow .2s}
+.primary:hover{transform:translateY(-2px)}
+button:active{transform:scale(.97)}
+#login,#first,main,dialog[open]{animation:arrive .45s ease-out both}
+.studying .grid>.card{transition:box-shadow .25s}
+.studying .grid>.card:hover{box-shadow:0 10px 28px #17463f11}
+@keyframes arrive{from{opacity:0;transform:translateY(16px)}}
+@keyframes rise{to{transform:translateY(-18px)}}
+@keyframes zoom{from{transform:scale(1.09)}}
+@media(max-width:930px){header .avatar{display:grid;width:34px;height:34px;padding:0}}
+@media(max-width:720px){
+  .panel{grid-template-columns:100%;max-width:460px}
+  .landscape{min-height:190px;padding:20px}
+  .landscape img{width:75%}
+  .motto{font-size:36px;margin-top:24px}
+  .sun{width:42px;bottom:45%}
+  .entry{padding:28px 16px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

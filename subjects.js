@@ -1,10 +1,10 @@
 function subjectBar(){
-let all=[{name:'AI & ML',progress:core},...core.subjects]
+let all=core.subjects
 let total=0,completed=0
 let opts=all.map((x,i)=>{
-let n=i?x.units.reduce((a,u)=>a+u.parts.length,0):baseTopics.length,c=Object.keys(x.progress.done).length
+let n=x.units.reduce((a,u)=>a+u.parts.length,0),c=Object.keys(x.progress.done).length
 total+=n;completed+=c
-return `<option value="${i}" ${active===i?'selected':''}>${esc(x.name)} · ${pct(c,n)}</option>`
+return `<option value="${i+1}" ${active===i+1?'selected':''}>${esc(x.name)} · ${pct(c,n)}</option>`
 }).join('')
 return `<div class="flex courses"><select aria-label="Switch subject" onchange="switchCourse(+this.value)">${opts}</select><button class="primary add" onclick="newCourse()">＋ Add subject</button>${all.length>1?`<small>All subjects &nbsp; <b>${completed}/${total} topics · ${pct(completed,total)}</b></small>`:''}</div>`
 }
@@ -80,7 +80,7 @@ $('#subjectForm').onsubmit=e=>{
 e.preventDefault();draft={name:$('#subname').value.trim(),text:$('#syll').value.trim(),expand:$('#expand').checked}
 let warn=s=>$('.warning').textContent=s
 if(!draft.name)return warn('Enter a subject name.')
-if(['AI & ML',...core.subjects.map(x=>x.name)].some(x=>x.toLowerCase()===draft.name.toLowerCase()))return warn('This subject already exists. Choose a different name.')
+if(core.subjects.map(x=>x.name).some(x=>x.toLowerCase()===draft.name.toLowerCase()))return warn('This subject already exists. Choose a different name.')
 let units=parseSyllabus(draft.text,draft.expand)
 if(!units.length)return warn('Add at least one topic under your heading.')
 previewPlan(units)}
@@ -112,11 +112,10 @@ for(let k of ['done','saved','notes','sessions']){
 if(Object.prototype.toString.call(p[k])!=='[object Object]')throw 0
 for(let [i,v] of Object.entries(p[k]))if(k==='sessions'?!/^\d{4}-\d\d-\d\d$/.test(i)||!Number.isInteger(v):!/^\d+$/.test(i)||+i>=n||(k==='saved'?v!==true:typeof v!=='string'))throw 0
 }}
-check(x,baseTopics.length)
-if(!Object.hasOwn(x,'subjects')){x.subjects=core.subjects;x.current=0}
+if(!x.subjects?.length)throw 0
 if(!Array.isArray(x.subjects)||!Number.isInteger(x.current)||x.current<0||x.current>x.subjects.length)throw 0
 for(let s of x.subjects){
 if(typeof s.name!=='string'||!Array.isArray(s.units)||!s.units.length)throw 0
 let n=0;for(let u of s.units){if(typeof u.name!=='string'||!Array.isArray(u.parts)||!u.parts.length||u.parts.some(t=>typeof t!=='string'))throw 0;n+=u.parts.length}check(s.progress,n)}
-if(confirm('Replace saved study data with this backup?')){localStorage.setItem(key,JSON.stringify(x));location.reload()}
+if(confirm('Replace saved study data with this backup?')){localStorage.setItem(key,JSON.stringify({name:student,subjects:x.subjects,current:x.current||1}));location.reload()}
 }catch{$('#error').textContent='Choose a valid Learnpath backup and check available storage.'}}
