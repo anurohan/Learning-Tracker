@@ -18,7 +18,7 @@
       <form id="login">
         <b class="label">Student login</b>
         <h1>Welcome!</h1>
-        <p>Turn any syllabus into a daily study plan.</p>
+        <p id="loginQuote">Turn any syllabus into a daily study plan.</p>
         <label>Student name<input id="student" maxlength="60" required pattern=".*\S.*" placeholder="Enter your name" autocomplete="off" autofocus></label>
         <button class="primary">Continue <span>→</span></button>
         <small>This browser reopens your profile automatically. On a shared device, choose Switch profile before leaving.</small>
@@ -37,5 +37,25 @@
 <button class="flex" onclick="switchProfile()"><strong class="avatar"></strong><span><bdi></bdi><small>Switch profile</small></span></button></footer></aside>
 <main><header class="flex"><strong id="page"></strong><button class="search" onclick="searchAll()"></button><button id="streak" onclick="go(4)"></button><button class="avatar" aria-label="Switch profile" onclick="switchProfile()"></button></header><div id="view"></div></main>
 <dialog></dialog><div id="toast" role="status"></div>
+<dialog id="greeting" aria-labelledby="salute" aria-describedby="thought">
+  <div class="sky-art" aria-hidden="true">
+    <div class="orb"></div>
+    <svg viewBox="0 0 1200 280" preserveAspectRatio="none">
+      <path fill="#a4d5c9" d="M0 70Q180 16 390 130T790 100T1200 60V280H0Z"/>
+      <path fill="#62b4a6" d="M0 105Q175 200 425 158T800 155T1200 84V280H0Z"/>
+      <path fill="#277e75" d="M0 126Q180 104 420 208T850 195T1200 146V280H0Z"/>
+      <path fill="#105852" d="M0 214Q215 170 470 252Q760 303 1200 185V280H0Z"/>
+    </svg>
+    <svg class="flock" viewBox="0 0 140 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      <path d="M5 33q12-2 19 9 5-13 18-14M60 10q10 0 15 8 5-11 16-11M100 42q9-1 14 6 4-9 14-9"/>
+    </svg>
+  </div>
+  <div class="salute-copy">
+    <strong>Learnpath</strong>
+    <h1 id="salute"><span></span> <bdi></bdi>!</h1>
+    <p id="thought"></p>
+    <button onclick="closeGreeting()">Continue &rarr;</button>
+  </div>
+</dialog>
 <script src="subjects.js"></script><script src="app.js"></script>
 </body></html>

@@ -47,3 +47,33 @@ button:active{transform:scale(.97)}
   .entry{padding:28px 16px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#greeting{
+  margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:none;border-radius:0;
+  background:linear-gradient(#b9e9ed,#fff3d2 68%,#ffd8a2);color:#104d49;
+}
+#greeting[open]{display:grid;place-items:center;animation:none}
+#greeting::backdrop{background:#d9f1ee}
+#greeting.afternoon{background:linear-gradient(#a7dcfa,#e8f8ff 58%,#fff4c9)}
+#greeting.evening{background:linear-gradient(#22234f,#58598b 52%,#efac99 85%);color:#fff8ed}
+.sky-art{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sky-art svg:first-of-type{position:absolute;bottom:-1px;width:100%;height:31%;left:0}
+.sky-art path{animation:hill-in 1.4s cubic-bezier(.2,.75,.25,1) both}
+.sky-art path:nth-child(2){animation-delay:.13s}
+.sky-art path:nth-child(3){animation-delay:.26s}
+.sky-art path:nth-child(4){animation-delay:.39s}
+.orb{position:absolute;bottom:14%;left:50%;width:clamp(94px,16vmin,180px);aspect-ratio:1;border-radius:50%;background:#ffcb64;box-shadow:0 0 0 18px #fff6d64a,0 0 0 44px #fff6d637,0 0 95px 40px #ffdb85aa;animation:dawn 2s cubic-bezier(.2,.7,.2,1) both}
+.evening .orb{background:#fff5ce;box-shadow:0 0 0 18px #ffffff12,0 0 0 42px #ffffff0c,0 0 85px #ffe2c5}
+.evening .sky-art svg:first-of-type{filter:hue-rotate(54deg) brightness(.62)}
+.sky-art .flock{position:absolute;bottom:29%;left:65%;width:clamp(72px,10vw,150px);animation:glide 5.2s ease-out both}
+.salute-copy{position:relative;text-align:center;padding:5vh 6vw 33vh;width:100%;margin:auto}
+.salute-copy strong{display:block;letter-spacing:.24em;text-transform:uppercase;font-size:13px;animation:arrive .6s both}
+#salute{font:500 clamp(34px,5.6vw,84px)/1.09 Georgia,serif;letter-spacing:-.045em;margin:3vh auto 2vh;animation:arrive .8s .18s both}
+#salute bdi{font-style:italic}
+#thought{color:inherit;font-size:clamp(16px,2vw,22px);max-width:46ch;margin:0 auto 3vh;animation:arrive .8s .48s both}
+.salute-copy button{margin:auto;background:#104d49;color:white;border-radius:30px;padding:12px 25px;animation:arrive .65s .7s both}
+.evening .salute-copy button{background:#fff8ed;color:#343565}
+@keyframes dawn{from{transform:translate(-50%,145%)}to{transform:translate(-50%,0)}}
+@keyframes hill-in{from{transform:translateY(150px)}}
+@keyframes glide{from{opacity:0;transform:translate(12vw,4vh)}25%{opacity:1}to{transform:translate(-5vw,-2vh)}}
+@media(prefers-reduced-motion:reduce){.orb{transform:translateX(-50%)}}
+@media(max-height:520px){.salute-copy{padding:4vh 5vw 24vh}.orb{width:16vh}#salute{font-size:32px}}

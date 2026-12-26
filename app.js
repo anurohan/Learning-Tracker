@@ -16,6 +16,43 @@ const icon=(k,s=19)=>'<svg aria-hidden="true" width="'+s+'" height="'+s+'" viewB
 let db,core,key,student,ids,active,topics,stages,course
 let tab=0,query='',filter='All',stage=0,notice
 const activeProfileKey='learnpath:activeProfile'
+const greeting=$('#greeting')
+const quotes=[
+  'One page today makes the next one easier.',
+  'A good question is progress, too.',
+  'Start with ten minutes. Let curiosity take it from there.',
+  'You can start small and still aim high.',
+  'Every expert once had to look this up.',
+  'Give one idea your full attention today.',
+  'A mistake shows you exactly what to practise next.',
+  'The best pace is the one you can come back to.',
+  'What feels tricky today can feel familiar tomorrow.',
+  'Learn one thing well enough to teach it.'
+]
+let greetingTimer
+function nextQuote(){
+  let index=0
+  try{
+    index=Number(localStorage.getItem('learnpath:quote'))||0
+    localStorage.setItem('learnpath:quote',(index+1)%quotes.length)
+  }catch{index=Math.floor(Math.random()*quotes.length)}
+  return quotes[index]||quotes[0]
+}
+const thought=nextQuote()
+$('#loginQuote').textContent=thought
+function showGreeting(){
+  const hour=new Date().getHours()
+  const period=hour<5||hour>=17?'evening':hour<12?'morning':'afternoon'
+  greeting.className=period
+  $('#salute span').textContent='Good '+period+','
+  $('#thought').textContent=thought
+  greeting.showModal()
+  greetingTimer=setTimeout(closeGreeting,5200)
+}
+function closeGreeting(){
+  clearTimeout(greetingTimer)
+  greeting.close()
+}
 $('#login').onsubmit=e=>{
   e.preventDefault()
   openProfile($('#student').value)
@@ -44,6 +81,7 @@ function openProfile(name,restore=false){
     document.body.className='first'
     $('#first .primary').focus()
   }
+  showGreeting()
 }
 function profile(){
   popup('Student profile',`<h2>${esc(student)}</h2>
@@ -116,7 +154,7 @@ function resetTimer(){left=db.minutes*60;end=0;clock()}
 function startTimer(){end=end?0:Date.now()+left*1000;clock()}
 function clock(){if(end){left=Math.ceil((end-Date.now())/1000);if(left<=0){db.sessions[date()]=(db.sessions[date()]||0)+db.minutes;save();resetTimer();render();toast('Focus session complete');return}}
 let time=[Math.floor(left/60),left%60].map(x=>String(x).padStart(2,'0')).join(':');document.title=(end?time+' · ':'')+'Learnpath | '+course;if($('.clock')){$('.clock').textContent=time;$('#start').textContent=end?'Pause':left===db.minutes*60?'Start':'Resume'}}
-document.onkeydown=e=>{if(db&&e.key==='/'&&!modal.open&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();searchAll()}}
+document.onkeydown=e=>{if(db&&!greeting.open&&e.key==='/'&&!modal.open&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();searchAll()}}
 setInterval(()=>{if(end)clock()},500)
 
 function switchProfile(){

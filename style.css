@@ -7,10 +7,11 @@
 .subject-shelf{margin-bottom:24px}
 .subject-shelf .courses{margin-bottom:12px}
 .subject-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(172px,100%),1fr));gap:12px}
-.subject-tile{--ink:#096b58;--wash:#e0f6ed;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:14px;background:var(--wash);color:var(--ink);border:1px solid transparent;border-radius:16px;text-align:left}
-.subject-tile:nth-child(4n+2){--ink:#6845a4;--wash:#f0ebff}
-.subject-tile:nth-child(4n+3){--ink:#98451e;--wash:#ffeddf}
-.subject-tile:nth-child(4n){--ink:#245b99;--wash:#e3f1ff}
+.tile-wrap{position:relative;min-width:0;--ink:#096b58;--wash:#e0f6ed}
+.subject-tile{width:100%;height:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:14px;background:var(--wash);color:var(--ink);border:1px solid transparent;border-radius:16px;text-align:left}
+.tile-wrap:nth-child(4n+2){--ink:#6845a4;--wash:#f0ebff}
+.tile-wrap:nth-child(4n+3){--ink:#98451e;--wash:#ffeddf}
+.tile-wrap:nth-child(4n){--ink:#245b99;--wash:#e3f1ff}
 .subject-tile:hover{border-color:currentColor}
 .subject-tile[aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
 .tile-name,.tile-stats{display:flex;align-items:center;gap:6px}
@@ -24,3 +25,6 @@
 .subject-tile{padding:10px}
 .subject-shelf h2{width:100%}
 }
+.tile-name{padding-right:22px}
+.tile-remove{position:absolute;right:5px;top:5px;width:30px;height:30px;padding:0;color:var(--ink);border-radius:50%}
+.tile-remove:hover,.tile-remove:focus-visible{background:white;color:#b52d37}

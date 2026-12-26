@@ -4,34 +4,41 @@ let total=0,completed=0
 let opts=all.map((x,i)=>{
 let n=x.units.reduce((a,u)=>a+u.parts.length,0),c=Object.keys(x.progress.done).length
 total+=n;completed+=c
-if(tab===0)return `<button class="subject-tile" aria-pressed="${active===i+1}" title="${esc(x.name)}" onclick="if(active!==${i+1})switchCourse(${i+1})">
+if(tab===0)return `<div class="tile-wrap"><button class="subject-tile" aria-pressed="${active===i+1}" title="${esc(x.name)}" onclick="if(active!==${i+1})switchCourse(${i+1})">
   <span class="tile-name">${icon(c===n?'Revision':'book',17)}<strong>${esc(x.name)}</strong></span>
   <span class="tile-stats"><span>${c}/${n} topics</span><b>${pct(c,n)}</b></span>
   ${bar(c,n)}
-</button>`
+</button><button class="tile-remove" aria-label="Remove ${esc(x.name)}" title="Remove subject" onclick="removeSubject(${i+1})">${icon("close",15)}</button></div>`
 return `<option value="${i+1}" ${active===i+1?'selected':''}>${esc(x.name)} · ${pct(c,n)}</option>`
 }).join('')
 if(tab===0)return `<section class="subject-shelf" aria-label="My subjects">
-  <div class="flex courses"><h2>My subjects</h2><button class="primary add" onclick="newCourse()">＋ Add subject</button><button onclick="removeSubject()">Remove subject</button>
+  <div class="flex courses"><h2>My subjects</h2><button class="primary add" onclick="newCourse()">＋ Add subject</button>
   ${all.length>1?`<small>All subjects · <b>${completed}/${total} topics · ${pct(completed,total)}</b></small>`:''}</div>
   <div class="subject-grid">${opts}</div>
 </section>`
-return `<div class="flex courses"><select aria-label="Switch subject" onchange="switchCourse(+this.value)">${opts}</select><button class="primary add" onclick="newCourse()">＋ Add subject</button><button onclick="removeSubject()">Remove subject</button>${all.length>1?`<small>All subjects &nbsp; <b>${completed}/${total} topics · ${pct(completed,total)}</b></small>`:''}</div>`
+return `<div class="flex courses"><select aria-label="Switch subject" onchange="switchCourse(+this.value)">${opts}</select><button class="primary add" onclick="newCourse()">＋ Add subject</button>${all.length>1?`<small>All subjects &nbsp; <b>${completed}/${total} topics · ${pct(completed,total)}</b></small>`:''}</div>`
 }
-function removeSubject(){
-  if(!confirm('Remove "'+course+'"? This permanently deletes its syllabus, progress, notes and focus history.'))return
+function removeSubject(k){
+  const subject=core.subjects[k-1]
+  if(!subject)return
+  if(!confirm('Remove "'+subject.name+'"? This permanently deletes its syllabus, progress, notes and focus history.'))return
   const previous=core
-  const subjects=core.subjects.filter((_,i)=>i!==active-1)
-  core={...core,subjects,current:Math.min(active,subjects.length)}
+  const subjects=core.subjects.filter((_,i)=>i!==k-1)
+  core={...core,subjects,current:k<active?active-1:Math.min(active,subjects.length)}
   if(!save()){
     core=previous
     return
   }
   if(!subjects.length){
-    location.reload()
+    end=0;db=null;active=0
+    $('#view').replaceChildren()
+    document.title='Learnpath | Study planner'
+    document.body.className='first'
+    $('#first .primary').focus()
     return
   }
-  switchCourse(core.current)
+  if(k===active)switchCourse(core.current)
+  else{active=core.current;render()}
   toast('Subject removed')
 }
 function switchCourse(k){selectCourse(k);save();resetTimer();opened=new Set([Math.max(0,(topics[ids.find(i=>!done(i))]?.[0]||1)-1)]);go(0)}
