@@ -1,5 +1,7 @@
 ﻿# Learnpath · Learning Tracker
 
+[**Live Demo**](https://learning-tracker-bice.vercel.app/)
+
 Enter a student name and choose **Add Subject** to plan any course. The same name opens the same local profile without a password.
 
 Learnpath runs in your browser using plain HTML, CSS and JavaScript. No account, package installation, API key or database is required.
