@@ -2,7 +2,7 @@
 
 [**Live Demo**](https://learning-tracker-bice.vercel.app/)
 
-Enter a student name and choose **Add Subject** to plan any course. The same name opens the same local profile without a password.
+Enter a student name and choose **Add Subject** to plan any course. This browser automatically reopens the last profile until you choose **Switch profile** or clear site data. Switching keeps your progress. Profiles are local, not password-protected or synced across devices.
 
 Learnpath runs in your browser using plain HTML, CSS and JavaScript. No account, package installation, API key or database is required.
 

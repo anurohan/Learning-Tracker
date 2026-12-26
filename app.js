@@ -15,16 +15,27 @@ reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',close:'M6 6l12 12M6 18 18 6'}
 const icon=(k,s=19)=>'<svg aria-hidden="true" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>',names=Object.keys(paths).slice(0,5),modal=$('dialog'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 let db,core,key,student,ids,active,topics,stages,course
 let tab=0,query='',filter='All',stage=0,notice
+const activeProfileKey='learnpath:activeProfile'
 $('#login').onsubmit=e=>{
   e.preventDefault()
-  student=$('#student').value.trim().replace(/\s+/g,' ').normalize()
+  openProfile($('#student').value)
+}
+function openProfile(name,restore=false){
+  student=name.trim().replace(/\s+/g,' ').normalize()
   if(!student)return
   key='learnpath:profile:'+student.toLowerCase()
   try{
-    core=JSON.parse(localStorage.getItem(key))||{subjects:[],current:0}
+    core=JSON.parse(localStorage.getItem(key))
+    if(restore && !core)return
+    core ??= {subjects:[],current:0}
+    if(!Array.isArray(core.subjects))throw new Error('Invalid profile')
   }catch{return toast('Cannot open this profile. Check browser storage.')}
   core.name=student
-  if(!save())return
+  if(!restore){
+    if(!save())return
+    try{localStorage.setItem(activeProfileKey,student)}
+    catch{toast('Could not remember this profile.')}
+  }
   const initials=student.split(' ').slice(0,2).map(word=>Array.from(word)[0]).join('').toUpperCase()
   document.querySelectorAll('.avatar').forEach(el=>el.textContent=initials)
   document.querySelectorAll('bdi').forEach(el=>el.textContent=student)
@@ -36,7 +47,7 @@ $('#login').onsubmit=e=>{
 }
 function profile(){
   popup('Student profile',`<h2>${esc(student)}</h2>
-    <button onclick="location.reload()">Switch profile</button>
+    <button onclick="switchProfile()">Switch profile</button>
     <button onclick="$('#file').click()">Restore backup</button>
     <input hidden type=file accept=".json" id=file onchange="restore(this.files[0])">
     <small id=error role=alert></small>`)
@@ -107,3 +118,14 @@ function clock(){if(end){left=Math.ceil((end-Date.now())/1000);if(left<=0){db.se
 let time=[Math.floor(left/60),left%60].map(x=>String(x).padStart(2,'0')).join(':');document.title=(end?time+' · ':'')+'Learnpath | '+course;if($('.clock')){$('.clock').textContent=time;$('#start').textContent=end?'Pause':left===db.minutes*60?'Start':'Resume'}}
 document.onkeydown=e=>{if(db&&e.key==='/'&&!modal.open&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();searchAll()}}
 setInterval(()=>{if(end)clock()},500)
+
+function switchProfile(){
+  try{localStorage.removeItem(activeProfileKey)}
+  catch{return toast('Cannot switch profiles. Check browser storage.')}
+  location.reload()
+}
+
+try{
+  const remembered=localStorage.getItem(activeProfileKey)
+  if(remembered)openProfile(remembered,true)
+}catch{toast('Could not reopen your profile. Enter your name to continue.')}

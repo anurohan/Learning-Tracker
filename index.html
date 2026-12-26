@@ -21,7 +21,7 @@
         <p>Turn any syllabus into a daily study plan.</p>
         <label>Student name<input id="student" maxlength="60" required pattern=".*\S.*" placeholder="Enter your name" autocomplete="off" autofocus></label>
         <button class="primary">Continue <span>→</span></button>
-        <small>Profiles stay in this browser. Anyone using the same name can open yours.</small>
+        <small>This browser reopens your profile automatically. On a shared device, choose Switch profile before leaving.</small>
       </form>
       <div id="first">
         <div class="flex"><strong class="avatar"></strong><button onclick="profile()">Profile</button></div>
@@ -34,8 +34,8 @@
 </section>
 <aside><b class=brand><svg width="35" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#087967"/><path d="M6 24 15 9l5 9 4-6 7 12h-5l-2-4-4 7-5-10-4 7Z" fill="white"/></svg>Learnpath</b><nav></nav>
 <footer><button onclick="settings()">Settings</button>
-<button class="flex" onclick="location.reload()"><strong class="avatar"></strong><span><bdi></bdi><small>Switch profile</small></span></button></footer></aside>
-<main><header class="flex"><strong id="page"></strong><button class="search" onclick="searchAll()"></button><button id="streak" onclick="go(4)"></button><button class="avatar" aria-label="Switch profile" onclick="location.reload()"></button></header><div id="view"></div></main>
+<button class="flex" onclick="switchProfile()"><strong class="avatar"></strong><span><bdi></bdi><small>Switch profile</small></span></button></footer></aside>
+<main><header class="flex"><strong id="page"></strong><button class="search" onclick="searchAll()"></button><button id="streak" onclick="go(4)"></button><button class="avatar" aria-label="Switch profile" onclick="switchProfile()"></button></header><div id="view"></div></main>
 <dialog></dialog><div id="toast" role="status"></div>
 <script src="subjects.js"></script><script src="app.js"></script>
 </body></html>
